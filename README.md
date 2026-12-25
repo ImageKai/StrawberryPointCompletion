@@ -37,7 +37,3 @@ python main.py --test --config PC_release/PCN/model.yaml --ckpts PC_release/PCN/
 # Partial2Complete
 python main.py --test --config PC_release/P2C/model.yaml --ckpts PC_release/P2C/weights.pth
 ```
-
-## Verify the download
-
-From the extracted `PC_release` directory, run `sha256sum -c SHA256SUMS` before editing any files.
