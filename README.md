@@ -21,8 +21,8 @@ Each NumPy file contains 2,048 XYZ points in a float64 array of shape (2048, 3).
 
 | File | Implementation | Source run | Saved epoch |
 | --- | --- | --- | ---: |
-| `PCN/weights.pth` | PoinTr PCN | PCN_strawberry/PCN_models/strawberry_pcn_scratch | 135 |
-| `P2C/weights.pth` | Partial2Complete P2C | P2C/EPN3DComplete_models/2026 | 24 |
+| `PCN/weights.pth` | PoinTr PCN | PCN_strawberry/PCN_models/strawberry_pcn_scratch |
+| `P2C/weights.pth` | Partial2Complete P2C | P2C/EPN3DComplete_models/2026 |
 
 Each PyTorch file retains the original `base_model`, `epoch` and `metrics` from the best checkpoint used in the test log. The stored metrics describe checkpoint selection. Optimizer state is omitted. Use the supplied YAML files for testing only.
 
