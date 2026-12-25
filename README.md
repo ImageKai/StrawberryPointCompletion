@@ -42,6 +42,8 @@ Each script writes 59 predicted PLY files, `volumes.csv` and `metrics.csv` to it
 
 The standalone scripts use the included model definitions, weights, model YAML and shared manifest. The unchanged project entry points in `PCN/original/main.py` and `P2C/original/main.py` are provided for reference and require the full PoinTr and Partial2Complete repositories respectively. Each model folder includes its project license.
 
+For the Python environment required by `P2C/original/main.py`, see the [official P2C installation instructions](https://github.com/CuiRuikai/Partial2Complete#installation). The standalone `P2C/main.py` script only needs the packages listed above.
+
 ## Verify the download
 
 From the extracted `PC_release` directory, run `sha256sum -c SHA256SUMS` before editing any files.
