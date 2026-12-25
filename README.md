@@ -31,7 +31,6 @@ Each PyTorch file retains the original `base_model`, `epoch` and `metrics` from 
 From the extracted `PC_release` directory, run these commands with Python 3.10 or later.
 
 ```bash
-python -m pip install "torch>=2.0" numpy scipy PyYAML
 python PCN/main.py
 python P2C/main.py
 ```
