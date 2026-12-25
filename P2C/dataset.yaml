@@ -1,0 +1,5 @@
+NAME: EPN3D
+N_POINTS: 2048
+CATEGORY_FILE_PATH: PC_release/P2C/EPN3D.json
+PARTIAL_POINTS_PATH: PC_release/P2C/%s/partial/%s.npy
+COMPLETE_POINTS_PATH: PC_release/P2C/%s/complete/%s.npy
