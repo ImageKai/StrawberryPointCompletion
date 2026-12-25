@@ -17,8 +17,6 @@ Each row of `manifest.csv` links a fruit ID to its measured weight and four poin
 
 Both formats contain the same 59 pairs. Each input and reference has 2,048 XYZ points. P2C uses NumPy float64 arrays of shape (2048, 3) under `P2C/strawberry/{partial,complete}`. PCN uses binary float32 PCD under `PCN/test`, with taxonomy `12345678` (strawberry) and one partial view, `00.pcd`. The coordinates match after conversion to float32. Use partial clouds as inputs and complete clouds for scoring.
 
-Both test sets already include the corrected reference for `1_BRILLIANCE_Fruit2_0`. To meet PCN’s 2,048-point requirement, both files retain all 2,039 corrected XYZ rows and append nine repeats (zero-based rows 0, 227, …, 1816). The repeats preserve the 20.1331 mL convex hull volume and can affect point-averaged metrics. The first 2,039 rows recover the corrected XYZ cloud without padding. Use the indexed files directly. To reproduce the reference and partial volumes, compute the 3D convex hull volume of the PCD coordinates and multiply by 1,000.
-
 ## Model evaluation
 
 | File | Implementation | Source run | Saved epoch |
