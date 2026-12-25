@@ -19,8 +19,8 @@ Each NumPy file contains 2,048 XYZ points in a float64 array of shape (2048, 3).
 
 ## Model evaluation
 
-| File | Implementation | Source run | Saved epoch |
-| --- | --- | --- | ---: |
+| File | Implementation | Source run | 
+| --- | --- | --- |
 | `PCN/weights.pth` | PoinTr PCN | PCN_strawberry/PCN_models/strawberry_pcn_scratch |
 | `P2C/weights.pth` | Partial2Complete P2C | P2C/EPN3DComplete_models/2026 |
 
