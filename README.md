@@ -2,22 +2,20 @@
 
 ## Data availability
 
-The supplementary archive `PC_release.zip` contains trained PCN and P2C weights, paired partial and complete strawberry point clouds for field testing, and measured fruit weights and model estimates for the 59-fruit field analysis. Both models use the same 59 fruits in the same order. Training data, laboratory validation data and model source code are outside this release.
+The supplementary archive `PC_release.zip` contains trained PCN and P2C weights, paired partial and complete strawberry point clouds for field testing, and measured fruit weights and model estimates for the 59-fruit field analysis. Both models use the same 59 fruits in the same order. The release includes standalone inference code. Training data, laboratory validation data and the full training repositories are outside this release.
 
 ## Field test set
 
-| Model | Default test index | Partial and complete pairs |
-| --- | --- | ---: |
-| PCN | `PCN/PCN.json` | 59 |
-| P2C | `P2C/EPN3D.json` | 59 |
+Both scripts read the same `manifest.csv` and the same 59 pairs under `test/strawberry/`. Keep the `PCN`, `P2C` and `test` folders together in `PC_release`.
 
-Each row of `manifest.csv` links a fruit ID to its measured weight and four point cloud files. Join tables by `model_id`. In `field_predictions.csv`, `weight_g` is measured mass in grams. The other weight columns are estimates. The columns ending in `_ml` give convex hull volumes in milliliters for the reference, partial input and model outputs.
+- `test/strawberry/partial/` contains 59 model inputs.
+- `test/strawberry/complete/` contains 59 corresponding ground-truth clouds.
+
+Each row of `manifest.csv` links a fruit ID to its measured weight and both NumPy files. Join tables by `model_id`. In `field_predictions.csv`, `weight_g` is measured mass in grams. The other weight columns are estimates. The columns ending in `_ml` give convex hull volumes in milliliters for the reference, partial input and model outputs.
 
 ## Point clouds and reference correction
 
-Both formats contain the same 59 pairs. Each input and reference has 2,048 XYZ points. P2C uses NumPy float64 arrays of shape (2048, 3) under `P2C/strawberry/{partial,complete}`. PCN uses binary float32 PCD under `PCN/test`, with taxonomy `12345678` (strawberry) and one partial view, `00.pcd`. The coordinates match after conversion to float32. Use partial clouds as inputs and complete clouds for scoring.
-
-Both test sets already include the corrected reference for `1_BRILLIANCE_Fruit2_0`. To meet PCN’s 2,048-point requirement, both files retain all 2,039 corrected XYZ rows and append nine repeats (zero-based rows 0, 227, …, 1816). The repeats preserve the 20.1331 mL convex hull volume and can affect point-averaged metrics. The first 2,039 rows recover the corrected XYZ cloud without padding. Use the indexed files directly. To reproduce the reference and partial volumes, compute the 3D convex hull volume of the PCD coordinates and multiply by 1,000.
+Each NumPy file contains 2,048 XYZ points in a float64 array of shape (2048, 3). Both scripts convert the arrays to float32 before inference and scoring.
 
 ## Model evaluation
 
@@ -28,15 +26,21 @@ Both test sets already include the corrected reference for `1_BRILLIANCE_Fruit2_
 
 Each PyTorch file retains the original `base_model`, `epoch` and `metrics` from the best checkpoint used in the test log. The stored metrics describe checkpoint selection. Optimizer state is omitted. Use the supplied YAML files for testing only.
 
-Install the respective project dependencies and compiled extensions. From each project root, make the extracted folder accessible as `PC_release` (a symbolic link works). Ensure the project's taxonomy lookup maps `12345678` to `strawberry`. Run the corresponding command in that project's environment.
+### Run the standalone scripts
+
+From the extracted `PC_release` directory, run these commands with Python 3.10 or later.
 
 ```bash
-# PoinTr
-python main.py --test --config PC_release/PCN/model.yaml --ckpts PC_release/PCN/weights.pth
-
-# Partial2Complete
-python main.py --test --config PC_release/P2C/model.yaml --ckpts PC_release/P2C/weights.pth
+python -m pip install "torch>=2.0" numpy scipy PyYAML
+python PCN/main.py
+python P2C/main.py
 ```
+
+Each script also runs as `python main.py` from its own model folder. CPU is the default. Use `--device cuda` with a compatible GPU and PyTorch build. The CPU evaluation was tested with PyTorch 2.7.
+
+Each script writes 59 predicted PLY files, `volumes.csv` and `metrics.csv` to its own `results/` folder. Use `--output PATH` to select a different directory. Repeating a run replaces matching outputs. The scripts calculate convex hull volumes in mL and report R², RMSE in mL and MAPE in percent against the complete clouds.
+
+The standalone scripts use the included model definitions, weights, model YAML and shared manifest. The unchanged project entry points in `PCN/original/main.py` and `P2C/original/main.py` are provided for reference and require the full PoinTr and Partial2Complete repositories respectively. Each model folder includes its project license.
 
 ## Verify the download
 

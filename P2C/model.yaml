@@ -1,40 +1,3 @@
-optimizer:
-  type: AdamW
-  kwargs:
-    lr: 0.0001
-    weight_decay: 0.0001
-scheduler:
-  type: LambdaLR
-  kwargs:
-    decay_step: 20
-    lr_decay: 0.9
-    lowest_decay: 0.02
-bnmscheduler:
-  type: Lambda
-  kwargs:
-    decay_step: 21
-    bn_decay: 0.5
-    bn_momentum: 0.9
-    lowest_decay: 0.01
-dataset:
-  train:
-    _base_: PC_release/P2C/dataset.yaml
-    others:
-      subset: train
-      class_choice:
-      - strawberry
-  val:
-    _base_: PC_release/P2C/dataset.yaml
-    others:
-      subset: test
-      class_choice:
-      - strawberry
-  test:
-    _base_: PC_release/P2C/dataset.yaml
-    others:
-      subset: test
-      class_choice:
-      - strawberry
 model:
   NAME: P2C
   num_group: 64
@@ -52,7 +15,3 @@ model:
   support: 24
   neighborhood_size: 32
   manifold_weight: 0.0
-total_bs: 32
-step_per_update: 1
-max_epoch: 300
-consider_metric: CDL2
