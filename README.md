@@ -2,7 +2,7 @@
 
 ## Data availability
 
-The supplementary archive `PC_release.zip` contains trained PCN and P2C weights, paired partial and complete strawberry point clouds for field testing, and measured fruit weights and model estimates for the 59-fruit field analysis. Both models use the same 59 fruits in the same order. Training data, laboratory validation data and model source code are outside this release.
+The supplementary contains trained PCN and P2C weights, paired partial and complete strawberry point clouds for field testing, and measured fruit weights and model estimates for the 59-fruit field analysis. Both models use the same 59 fruits in the same order. Training data, laboratory validation data and model source code are outside this release.
 
 ## Field test set
 
